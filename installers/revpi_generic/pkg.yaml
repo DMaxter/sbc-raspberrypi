@@ -6,6 +6,8 @@ dependencies:
 steps:
   - env:
       GOPATH: /tmp/go
+      GOOS: linux
+      GOARCH: arm64
     network: default
     cachePaths:
       - /.cache/go-build
@@ -16,6 +18,8 @@ steps:
         go mod download
   - env:
       GOPATH: /tmp/go
+      GOOS: linux
+      GOARCH: arm64
     cachePaths:
       - /.cache/go-build
       - /tmp/go/pkg

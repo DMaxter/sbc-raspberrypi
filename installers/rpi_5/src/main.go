@@ -41,6 +41,7 @@ func (i *RpiInstaller) GetOptions(_ context.Context, extra rpiOptions) (overlay.
 			"console=ttyAMA10,115200",
 			"sysctl.kernel.kexec_load_disabled=1",
 			"talos.dashboard.disabled=1",
+			"net.ifnames=0",
 		},
 	}, nil
 }

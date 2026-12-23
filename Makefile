@@ -21,6 +21,7 @@ REGISTRY_AND_USERNAME ?= $(REGISTRY)/$(USERNAME)
 KRES_IMAGE ?= ghcr.io/siderolabs/kres:latest
 GIT_COMMON_DIR_MOUNT := $(shell git_dir=$$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n "$$git_dir" ] && [ "$${git_dir#$(PWD)/}" = "$$git_dir" ]; then echo "-v $$git_dir:$$git_dir:ro"; fi)
 CONFORMANCE_IMAGE ?= ghcr.io/siderolabs/conform:latest
+CROSS_COMPILE ?= false
 
 # source date epoch of first commit
 
@@ -46,6 +47,7 @@ BUILD_ARGS += --build-arg=PKGS_PREFIX="$(PKGS_PREFIX)"
 BUILD_ARGS += --build-arg=PKGS="$(PKGS)"
 BUILD_ARGS += --build-arg=TOOLS_PREFIX="$(TOOLS_PREFIX)"
 BUILD_ARGS += --build-arg=TOOLS="$(TOOLS)"
+BUILD_ARGS += --build-arg=CROSS_COMPILE="$(CROSS_COMPILE)"
 COMMON_ARGS = --file=Pkgfile
 COMMON_ARGS += --provenance=false
 COMMON_ARGS += --sbom=false
